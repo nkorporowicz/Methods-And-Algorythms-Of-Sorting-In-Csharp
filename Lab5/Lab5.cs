@@ -8,15 +8,45 @@ class Program
 
         int[,] map =
         {
-            { 5, 0, 12, 3},
-            { 8, 15, 2, 0},
-            { 4, 7, 20, 6}
+            { 5, 0, 12, 3 },
+            { 8, 15, 2, 0 },
+            { 4, 7, 20, 6 }
         };
 
-        WriteHeadline("Report from ex. 1:");
+        int[,] additionalMap =
+        {
+            { 1, 2, 3, 4 },
+            { 5, 6, 7, 8 },
+            { 9, 10, 11, 12 }
+        };
+
+        WriteHeadline("Report from ex.1:");
         WriteData(goldInRounds);
-        WriteHeadline("Map (3 x 4):");
+
+        int sum = CountSum(goldInRounds);
+        double average = CountAverage(goldInRounds);
+        int max = FindMaximum(goldInRounds);
+
+        WriteHeadline("Statistics:");
+        Console.WriteLine("Sum: " + sum);
+        Console.WriteLine("Average: " + average);
+        Console.WriteLine("Maximum: " + max);
+
+        WriteHeadline("Map (3 x 4): ");
         WriteData(map);
+
+        int[,] mapAfterTranspose = Transpose(map);
+
+        WriteHeadline("Map after transposing (4 x 3):");
+        WriteData(mapAfterTranspose);
+
+        WriteHeadline("Additional map (3 x 4):");
+        WriteData(additionalMap);
+
+        int[,] sumMap = AddMatrices(map, additionalMap);
+
+        WriteHeadline("Sum of matrices (3 x 4): ");
+        WriteData(sumMap);
 
         int[] copyGold = CopyArray(goldInRounds);
 
@@ -30,14 +60,15 @@ class Program
 
         int[] copyGoldSelection = CopyArray(goldInRounds);
 
+
         WriteHeadline("Selection Sort - before sorting:");
         WriteData(copyGoldSelection);
 
         SortingByChoosing(copyGoldSelection);
 
-        WriteHeadline("Selection Sort - after sorting:");
-        WriteData(copyGoldSelection);
-    }
+        WriteHeadline("Selection Sort - after sorting");
+        WriteData(copyGoldSelection);    }
+
 
     static void WriteHeadline(string text)
     {
@@ -150,7 +181,7 @@ class Program
     {
         for (int i = 0; i < data.Length - 1; i++)
         {
-            int indexMinimum = 1;
+            int indexMinimum = i;
 
             for (int j = i + 1; j < data.Length; j++)
             {
@@ -169,5 +200,47 @@ class Program
                 data[indexMinimum] = help;
             }
         }
+    }
+
+    static int[,] Transpose(int[,] data)
+    {
+        int rows = data.GetLength(0);
+        int columns = data.GetLength(1);
+
+        int [,] result = new int[columns, rows];
+
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < columns; j++)
+            {
+                result[j, i] = data[i, j];
+            }
+        }
+
+        return result;
+    }
+
+    static int[,] AddMatrices(int[,] a, int[,] b)
+    {
+        int rows = a.GetLength(0);
+        int columns = a.GetLength(1);
+        
+        if (rows != b.GetLength(0) || columns != b.GetLength(1))
+        {
+            throw new ArgumentException("Matrices must have identical dimensions.");
+            
+        }
+        
+        int[,] result = new int[rows, columns];
+        
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < columns; j++)
+            {
+                result[i, j] = a[i, j] + b[i, j];
+            }
+        }
+        
+        return result;
     }
 }
