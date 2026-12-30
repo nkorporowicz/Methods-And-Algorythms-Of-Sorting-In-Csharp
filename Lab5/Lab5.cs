@@ -17,6 +17,16 @@ class Program
         WriteData(goldInRounds);
         WriteHeadline("Map (3 x 4):");
         WriteData(map);
+
+        int[] copyGold = CopyArray(goldInRounds);
+
+        WriteHeadline("Before sorting:");
+        WriteData(copyGold);
+
+        BubbleSort(copyGold);
+        
+        WriteHeadline("After sorting:");
+        WriteData(copyGold);
     }
 
     static void WriteHeadline(string text)
@@ -96,5 +106,33 @@ class Program
         }
 
         return max;
+    }
+
+    static int[] CopyArray(int[] data)
+    {
+        int[] copy = new int[data.Length];
+
+        for (int i = 0; i < data.Length; i++)
+        {
+            copy[i] = data[i];
+        }
+
+        return copy;
+    }
+
+    static void BubbleSort(int[] data)
+    {
+        for (int i = 0; i < data.Length - 1; i++)
+        {
+            for (int j = 0; j < data.Length - 1; j++)
+            {
+                if (data[j] > data[j + 1])
+                {
+                    int help = data[j];
+                    data[j] = data[j + 1];
+                    data[j + 1] = help;
+                }
+            }
+        }
     }
 }
