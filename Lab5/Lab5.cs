@@ -24,9 +24,19 @@ class Program
         WriteData(copyGold);
 
         BubbleSort(copyGold);
-        
+
         WriteHeadline("After sorting:");
         WriteData(copyGold);
+
+        int[] copyGoldSelection = CopyArray(goldInRounds);
+
+        WriteHeadline("Selection Sort - before sorting:");
+        WriteData(copyGoldSelection);
+
+        SortingByChoosing(copyGoldSelection);
+
+        WriteHeadline("Selection Sort - after sorting:");
+        WriteData(copyGoldSelection);
     }
 
     static void WriteHeadline(string text)
@@ -132,6 +142,31 @@ class Program
                     data[j] = data[j + 1];
                     data[j + 1] = help;
                 }
+            }
+        }
+    }
+
+    static void SortingByChoosing(int[] data)
+    {
+        for (int i = 0; i < data.Length - 1; i++)
+        {
+            int indexMinimum = 1;
+
+            for (int j = i + 1; j < data.Length; j++)
+            {
+                if (data[j] < data[indexMinimum])
+                {
+                    indexMinimum = j;
+                }
+            }
+
+            if (indexMinimum != i)
+            {
+                int help = data[i];
+
+                data[i] = data[indexMinimum];
+
+                data[indexMinimum] = help;
             }
         }
     }
