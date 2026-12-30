@@ -5,8 +5,18 @@ class Program
     static void Main(string[] args)
     {
         int[] goldInRounds = {34, 12, 78, 5, 91, 23, 45, 67, 10, 56};
+
+        int[,] map =
+        {
+            { 5, 0, 12, 3},
+            { 8, 15, 2, 0},
+            { 4, 7, 20, 6}
+        };
+
         WriteHeadline("Report from ex. 1:");
         WriteData(goldInRounds);
+        WriteHeadline("Map (3 x 4):");
+        WriteData(map);
     }
 
     static void WriteHeadline(string text)
@@ -21,6 +31,22 @@ class Program
             Console.Write(data[i] + " ");
         }
     Console.WriteLine();
+    }
+
+    static void WriteData(int[,] data)
+    {
+        int rows = data.GetLength(0);
+        int columns = data.GetLength(1);
+
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < columns; j++)
+            {
+                Console.Write(data[i, j] + " ");
+            }
+
+            Console.WriteLine();
+        }
     }
 
     static int CountSum(int[] data)
